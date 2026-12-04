@@ -123,7 +123,7 @@ function makeCard(row,dropped){
     for(const [label,value] of [['現在値',number(current['現在値'],2)+' $'],['高値乖離',number(current['高値乖離%'],1)+' %'],['直近出来高倍率',number(current['出来高倍率'],2)+' 倍'],['20週平均・週次売買代金',number(current['売買代金(M$)'],1)+' M$'],['銘柄RS',number(current['銘柄RS'],2)]]){const item=node('div');item.append(node('span','',label),node('strong','',value));facts.append(item);}body.append(facts);
     body.append(node('p','hint','出来高の合格判定は過去15週以内。表示倍率は直近週の値です。'));
   }
-  const actions=node('div','actions');const chart=node('a','primary','mychartを開く ↗');chart.href='https://nyokki0204-boop.github.io/mychart/mychart.html';chart.target='_blank';chart.rel='noopener';
+  const actions=node('div','actions');const chart=node('a','primary','mychartを開く ↗');chart.href='https://nyokki0204-boop.github.io/mychart/mychart.html?ticker='+encodeURIComponent(row.ticker);chart.target='_blank';chart.rel='noopener';
   const tv=node('a','secondary','TradingView ↗');tv.href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(row.ticker);tv.target='_blank';tv.rel='noopener';
   actions.append(chart,tv);body.append(actions);details.append(body);card.append(details);return card;
 }
